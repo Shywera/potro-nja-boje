@@ -1,0 +1,21 @@
+# Build izlazi
+build/
+dist/
+__pycache__/
+*.pyc
+*.spec.bak
+
+# Isporuka (prevelik za GitHub; gradi se s build_exe.bat)
+Pokrivnost-program.zip
+
+# Kupčevi materijali - ne idu na repo
+*.pdf
+
+# Rezultati / izvoz
+pokrivnost_*.csv
+pokrivnost_*.xlsx
+*.tif
+
+# OS
+Thumbs.db
+desktop.ini

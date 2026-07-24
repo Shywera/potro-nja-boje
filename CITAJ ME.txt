@@ -1,0 +1,61 @@
+POKRIVNOST - mjerenje pokrivenosti bojom i potrošnje boje (kg/1000 araka)
+==========================================================================
+
+POKRETANJE
+----------
+Dvoklik na  Pokrivnost.exe
+
+Nije potrebno instalirati ni Python ni Ghostscript - sve je unutar ove mape.
+Program radi bez interneta.
+
+
+KAKO KORISTITI
+--------------
+1. Klikni "Otvori PDF..." ili "Otvori mapu..." i odaberi datoteke.
+   (Ako PDF-ove staviš u istu mapu gdje je Pokrivnost.exe, program ih sam
+    ponudi na startu.)
+2. Program sam pronađe etiketu po stanc nožu - i kvadratne i zaobljene.
+3. Desno vidiš pokrivenost svake boje na toj etiketi.
+
+   - Pokriv. %  = koliko boje stvarno ide na površinu (tonski ponderirano).
+   - S bojom %  = koliki dio površine je obojan, bez obzira na jačinu.
+   - Maks. %    = najjači ton te boje.
+   - kg/1000    = potrošnja te boje po 1000 araka (vidi dolje).
+   - TAC        = zbroj pokrivenosti svih uključenih boja.
+
+4. Klik na etiketu = odaberi ju.  Povlačenje mišem = ručno označi područje.
+5. Klik na kvačicu u tablici uključuje/isključuje boju iz zbroja.
+   (Tehničke: CUT, SUBSTRAT, kote... po defaultu ne ulaze u zbroj.)
+6. Rezultat izvezi u CSV ili Excel, ili gumb "Kopiraj".
+   "Obradi cijelu mapu..." složi zbirni Excel za sve PDF-ove odjednom.
+
+
+POTROŠNJA BOJE (kg / 1000 araka)
+--------------------------------
+Boja pada samo na etikete, ne na prazan prostor između njih. Zato:
+
+   Potrošnja po boji = broj etiketa x Pokriv. % x površina etikete (m²) x konstanta
+   Ukupna potrošnja  = zbroj svih uključenih boja
+
+U okviru "Potrošnja boje" upiši:
+   - Broj etiketa/arku: koliko etiketa stane na jedan tiskovni arak.
+     (Upiši iz svoje montaže, ili klikni "≈ iz arka" za grubu procjenu.)
+   - Konstanta: kg boje na 1000 araka pri 100% pokrivenosti i 1 m². Default 1.0.
+
+Sve se preračuna čim promijeniš neki unos.
+
+Procjena broja etiketa: u pod-okviru upiši dimenziju arka i napust
+(lijevo/desno/gore/dolje - oduzima se sa svake strane), pa klikni "≈ iz arka".
+Program procijeni koliko etiketa stane u mrežu. Ispravi broj ako treba.
+
+Konstantu kalibriraj na poznatom poslu: namjesti ju tako da program pogodi
+potrošnju koju već znaš, pa ostane točna i za ostale poslove.
+
+
+VAŽNO
+-----
+Kopiraj CIJELU mapu "Pokrivnost" na drugo računalo, ne samo Pokrivnost.exe.
+Mapa _internal mora ostati pored exe-a (u njoj je i Ghostscript).
+
+
+Tiskara Reprint d.o.o.
